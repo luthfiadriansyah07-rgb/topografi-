@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>NOCTURNE — Live Type Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Anton&display=swap');
+:root{--bg:#080808;--paper:#f3f0e9;--acid:#d7ff35;--muted:#77766f}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--paper);font-family:'Space Grotesk',sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+header{position:absolute;top:25px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center;z-index:5;font:10px 'DM Mono';letter-spacing:.2em;color:#8a8983}
+.logo{color:var(--paper);font-weight:500;letter-spacing:.42em}.state{display:flex;gap:10px;align-items:center}.led{width:6px;height:6px;border-radius:50%;background:#555}.led.active{background:var(--acid);box-shadow:0 0 13px var(--acid)}
+main{position:absolute;inset:0;display:grid;place-items:center;padding:80px 5vw 125px}
+.cross{position:absolute;inset:0;opacity:.14;background:linear-gradient(90deg,transparent calc(50% - .5px),#aaa 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#aaa 50%,transparent calc(50% + .5px));background-size:25% 25%}
+.frame{width:min(1100px,100%);height:min(70vh,690px);position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.eyebrow{position:absolute;top:6%;font:10px 'DM Mono';letter-spacing:.4em;color:var(--acid);text-transform:uppercase}
+.lyric{font:clamp(76px,17vw,230px)/.82 'Anton',Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere;position:relative;z-index:2;transform:scale(var(--beat,1));transform-origin:center;transition:transform .08s linear}
+.ghost{position:absolute;z-index:1;color:transparent;-webkit-text-stroke:1px #eee2;transform:translate(9px,12px);font:inherit;letter-spacing:inherit;line-height:inherit;text-transform:inherit;max-width:100%;overflow-wrap:anywhere}
+.caption{position:absolute;bottom:7%;font:10px 'DM Mono';letter-spacing:.3em;color:#999;text-transform:uppercase}
+.vertical{position:absolute;top:50%;font:9px 'DM Mono';letter-spacing:.3em;color:#565650;writing-mode:vertical-rl}.vleft{left:28px;transform:rotate(180deg)}.vright{right:28px}
+footer{position:absolute;z-index:5;bottom:24px;left:30px;right:30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:18px}
+.meta small,.meterbox small{display:block;font:9px 'DM Mono';letter-spacing:.2em;color:#777;margin-bottom:8px}.meta strong{font-size:12px;font-weight:500;letter-spacing:.08em}.meta span{display:block;color:#777;font-size:10px;margin-top:4px}
+.controls{display:flex;gap:8px;align-items:center}button{border:1px solid #383838;background:#151515;color:var(--paper);border-radius:99px;padding:12px 17px;font:10px 'DM Mono';letter-spacing:.12em;cursor:pointer}button:hover{border-color:var(--acid);color:var(--acid)}button.primary{background:var(--acid);border-color:var(--acid);color:#090909;font-weight:500}
+.meterbox{justify-self:end;text-align:right}.meter{width:125px;height:2px;background:#292929}.meter i{display:block;width:0;height:100%;background:var(--acid)}
+.note{position:absolute;bottom:102px;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:#555;font:9px 'DM Mono';letter-spacing:.15em}
+.panel{display:none;position:fixed;z-index:10;right:22px;top:68px;width:min(360px,calc(100vw - 44px));padding:20px;background:#111;border:1px solid #333;border-radius:12px;box-shadow:0 20px 80px #000b}.panel.open{display:block}.panel h3{margin:0 0 14px;font:11px 'DM Mono';letter-spacing:.2em}.panel label{display:block;margin:12px 0 7px;color:#999;font:9px 'DM Mono';letter-spacing:.16em;text-transform:uppercase}.panel textarea,.panel input{width:100%;background:#080808;border:1px solid #333;color:#eee;border-radius:7px;padding:10px;font:12px 'Space Grotesk';outline:none}.panel textarea{height:120px;resize:vertical}.panel p{font-size:10px;line-height:1.6;color:#888}.actions{display:flex;gap:8px}.actions button{flex:1}
+@media(max-width:650px){header{top:17px;left:17px;right:17px}.logo{letter-spacing:.22em}main{padding:75px 7vw 130px}.frame{height:58vh}.lyric{font-size:clamp(65px,20vw,145px)}.vertical,.meterbox{display:none}footer{left:17px;right:17px;bottom:16px;grid-template-columns:1fr auto}.controls button{padding:11px 12px;font-size:9px}.meta strong{font-size:10px}.note{bottom:91px;font-size:8px}}
+</style></head>
+<body>
+<header><div class="logo">N O C T U R N E</div><div class="state"><i class="led" id="led"></i><span id="status">VISUAL IDLE</span></div><button id="edit">EDIT LYRICS ↗</button></header>
+<main><div class="cross"></div><span class="vertical vleft">A STUDY IN SOUND & TYPE</span><span class="vertical vright">WORDS BECOME MOTION</span>
+<section class="frame"><div class="eyebrow" id="eyebrow">A MOMENT IN THE MUSIC</div><div class="ghost" id="ghost">AFTERGLOW</div><div class="lyric" id="lyric">AFTER<br>GLOW</div><div class="caption" id="caption">LET THE FEELING STAY</div></section>
+<div class="note" id="note">DEMO MODE · LOAD YOUR OWN LYRICS TO PREVIEW THE EXPERIENCE</div></main>
+<footer><div class="meta"><small>NOW EXPERIENCING</small><strong id="song">AFTERGLOW — DEMO TRACK</strong><span id="artist">NOCTURNE SESSIONS</span></div><div class="controls"><button class="primary" id="play">PLAY DEMO</button><button id="next">NEXT LINE ↗</button></div><div class="meterbox"><small>VISUAL INTENSITY</small><div class="meter"><i id="bar"></i></div></div></footer>
+<div class="panel" id="panel"><h3>LYRIC SEQUENCE / INPUT</h3><label>Lyrics — one line per beat</label><textarea id="lyrics">I FEEL THE NIGHT
+RUNNING THROUGH MY VEINS
+WE ARE MADE OF
+AFTERGLOW</textarea><label>Track title</label><input id="title" value="AFTERGLOW — DEMO TRACK"><label>Artist / subtitle</label><input id="artistInput" value="NOCTURNE SESSIONS"><p>This is a visual prototype. Spotify does not provide lyric text through its public Web API. Automatic lyric display needs a separate lyrics source with appropriate rights and a supported integration.</p><div class="actions"><button class="primary" id="apply">APPLY LYRICS</button><button id="close">CLOSE</button></div></div>
+<script>
+const $=x=>document.getElementById(x);let lines=['I FEEL THE NIGHT','RUNNING THROUGH MY VEINS','WE ARE MADE OF','AFTERGLOW'],pos=0,timer=null,playing=false;
+function showLine(){let s=lines[pos]||' ';$('lyric').innerHTML=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\s+/g,'<br>');$('ghost').textContent=s;$('lyric').animate([{opacity:0,transform:'translateY(35px) scale(.88)',filter:'blur(12px)'},{opacity:1,transform:'translateY(0) scale(1)',filter:'blur(0)'}],{duration:650,easing:'cubic-bezier(.16,1,.3,1)'})}
+function next(){pos=(pos+1)%lines.length;showLine()}
+$('next').onclick=next;
+$('play').onclick=()=>{if(playing){clearInterval(timer);playing=false;$('play').textContent='PLAY DEMO';$('status').textContent='VISUAL IDLE';$('led').classList.remove('active');$('note').textContent='DEMO PAUSED';return}playing=true;$('play').textContent='PAUSE DEMO';$('status').textContent='DEMO PLAYING';$('led').classList.add('active');$('note').textContent='PREVIEW MODE · LYRICS ADVANCE ON A DEMO TIMER';timer=setInterval(()=>{next();$('bar').style.width=(20+Math.random()*80)+'%';$('lyric').style.setProperty('--beat',1+Math.random()*.12)},2300)};
+$('edit').onclick=()=>$('panel').classList.add('open');$('close').onclick=()=>$('panel').classList.remove('open');
+$('apply').onclick=()=>{lines=$('lyrics').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)lines=['ADD YOUR LYRICS'];pos=0;$('song').textContent=$('title').value||'UNTITLED';$('artist').textContent=$('artistInput').value||'';showLine();$('panel').classList.remove('open')};
+showLine();
+</script></body></html>
